@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "trained_at": "2026-12-26T19:39:21.675221+00:00",
+  "train_rows": 33024,
+  "test_rows": 1344,
+  "test_metrics": {
+    "mae": 249.85,
+    "rmse": 385.59,
+    "mape_pct": 12.42,
+    "pinball_p10": 56.67,
+    "pinball_p50": 124.93,
+    "pinball_p90": 66.28,
+    "avg_pinball": 82.63,
+    "coverage_80_pct": 74.18,
+    "avg_spread_inr": 647.48
+  },
+  "baseline_naive_lag96": {
+    "mae": 407.74,
+    "rmse": 589.4
+  },
+  "mae_improvement_over_naive_pct": 38.72,
+  "cv_folds": [
+    {
+      "mae": 268.52,
+      "rmse": 452.52,
+      "mape_pct": 13.17,
+      "pinball_p10": 60.87,
+      "pinball_p50": 134.26,
+      "pinball_p90": 79.78,
+      "avg_pinball": 91.64,
+      "coverage_80_pct": 74.85,
+      "avg_spread_inr": 659.15
+    },
+    {
+      "mae": 271.22,
+      "rmse": 436.3,
+      "mape_pct": 14.0,
+      "pinball_p10": 60.74,
+      "pinball_p50": 135.61,
+      "pinball_p90": 76.67,
+      "avg_pinball": 91.0,
+      "coverage_80_pct": 69.35,
+      "avg_spread_inr": 626.73
+    },
+    {
+      "mae": 236.22,
+      "rmse": 350.68,
+      "mape_pct": 11.44,
+      "pinball_p10": 50.52,
+      "pinball_p50": 118.11,
+      "pinball_p90": 62.34,
+      "avg_pinball": 76.99,
+      "coverage_80_pct": 73.81,
+      "avg_spread_inr": 642.28
+    }
+  ]
+}
