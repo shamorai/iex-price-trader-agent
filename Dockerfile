@@ -27,10 +27,6 @@ COPY tests/ ./tests/
 EXPOSE 8000 3000 8001
 
 # Default command runs FastAPI backend
-WORKDIR /app/ui
+WORKDIR /app
 
-# Build time par hi frontend initialize aur export karein
-RUN rm -f AGENTS.md CLAUDE.md && reflex init && reflex export --frontend-only --no-zip
-
-# Runtime par fast boot (port 10000 par single-port serving)
-CMD ["sh", "-c", "reflex run --env prod --frontend-port ${PORT:-10000} --backend-port ${PORT:-10000} --loglevel info"]
+CMD ["sh", "-c", "uvicorn src.api.main:app --host 0.0.0.0 --port ${PORT:-10000}"]
