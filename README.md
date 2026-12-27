@@ -59,11 +59,51 @@ flowchart LR
 
 ```text
 iex-price-trader-agent/
+├── artifacts/
+│   ├── iex_quantile_model.*     # Trained quantile forecasting model artifact
+│   └── metrics.json             # Model evaluation metrics
+├── data/
+│   ├── iex_dam_features.*       # Engineered feature dataset
+│   └── iex_dam_raw.parquet      # Raw IEX DAM market data
+├── src/
+│   ├── agent/
+│   │   ├── graph.py             # LangGraph agent workflow
+│   │   ├── state.py             # Agent state definitions
+│   │   └── tools.py             # Agent tools & integrations
+│   ├── api/
+│   │   ├── main.py              # FastAPI application entrypoint
+│   │   └── schemas.py           # Pydantic request/response schemas
+│   ├── data/
+│   │   ├── features.py          # Feature engineering pipeline
+│   │   └── ingest.py            # Data ingestion pipeline
+│   ├── forecasting/
+│   │   ├── evaluate.py          # Model evaluation logic
+│   │   ├── registry.py          # Model registry management
+│   │   └── train.py             # Model training pipeline
+│   └── config.py                # Centralized app configuration
+├── tests/
+│   ├── test_api.py              # API endpoint tests
+│   └── test_features.py         # Feature pipeline tests
 ├── ui/
-│   ├── rxconfig.py          # Reflex API URL & CORS configuration
-│   └── iex_console/         # Pure-Python Reflex UI components & state
-├── requirements.txt         # Python dependencies
-└── README.md
+│   ├── assets/                  # Static UI assets
+│   ├── iex_console/
+│   │   ├── __init__.py
+│   │   └── iex_console.py       # Pure-Python Reflex terminal UI & state
+│   ├── reflex.lock/
+│   │   ├── bun.lock
+│   │   └── package.json
+│   ├── .gitignore
+│   ├── AGENTS.md
+│   ├── CLAUDE.md
+│   ├── requirements.txt         # UI-specific Python dependencies
+│   ├── rxconfig.py              # Reflex API URL & CORS configuration
+│   └── vercel.json              # Vercel deployment settings
+├── .dockerignore
+├── .env                         # Environment variables (ignored in Git)
+├── .gitignore
+├── docker-compose.yml           # Multi-service container orchestration
+├── Dockerfile                   # Backend container definition
+└── requirements.txt             # Root Python dependencies
 ```
 
 ---
