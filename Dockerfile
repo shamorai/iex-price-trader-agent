@@ -27,4 +27,5 @@ COPY tests/ ./tests/
 EXPOSE 8000 3000 8001
 
 # Default command runs FastAPI backend
-CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+WORKDIR /app/ui
+CMD ["sh", "-c", "reflex run --env prod --frontend-port ${PORT:-10000} --backend-port ${PORT:-10000}"]
