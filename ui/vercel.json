@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "python3 -m pip install reflex && rm -f AGENTS.md CLAUDE.md && reflex init && reflex export --frontend-only --no-zip",
+  "outputDirectory": ".web/build/client",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
