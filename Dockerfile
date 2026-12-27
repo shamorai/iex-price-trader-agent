@@ -30,7 +30,7 @@ EXPOSE 8000 3000 8001
 WORKDIR /app/ui
 
 # Build time par hi frontend initialize aur export karein
-RUN reflex init && reflex export --frontend-only --no-zip
+RUN rm -f AGENTS.md CLAUDE.md && reflex init && reflex export --frontend-only --no-zip
 
 # Runtime par fast boot (port 10000 par single-port serving)
 CMD ["sh", "-c", "reflex run --env prod --frontend-port ${PORT:-10000} --backend-port ${PORT:-10000} --loglevel info"]
